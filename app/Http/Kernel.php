@@ -39,7 +39,7 @@ class Kernel extends HttpKernel
      * The application's route middleware.
      */
     protected $routeMiddleware = [
-        'ceklogin' => \App\Http\Middleware\ceklogin::class,
+        'ceklogin' => \App\Http\Middleware\CekLogin::class,
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
     ];
 }

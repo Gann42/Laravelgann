@@ -19,11 +19,10 @@ class Kelas extends Model
 
     public function walas()
 {
-return $this->belongsTo(walas::class, 'idwalas');
+return $this->belongsTo(Walas::class, 'idwalas');
 }
 public function siswa()
 {
-return $this->belongsTo(siswa::class, 'idsiswa');
+return $this->belongsTo(Siswa::class, 'idsiswa');
 }
 }
-

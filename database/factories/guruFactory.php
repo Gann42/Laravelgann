@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\Admin; 
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\konten>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Guru>
  */
-class guruFactory extends Factory
+class GuruFactory extends Factory
 {
     /**
      * Define the model's default state.

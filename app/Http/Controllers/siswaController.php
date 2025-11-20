@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\siswa;
-use App\Models\admin;
+use App\Models\Siswa;
+use App\Models\Admin;
 
-class siswaController extends Controller
+class SiswaController extends Controller
 {
     //
     public function home()
@@ -47,14 +47,14 @@ class siswaController extends Controller
             ]);
 
             // buat akun admin dengan role siswa
-            $admin = admin::create([
+            $admin = Admin::create([
                 'username' => $request->username,
                 'password' => \Illuminate\Support\Facades\Hash::make($request->password),
                 'role' => 'siswa',
             ]);
 
             // buat data siswa dengan foreign key ke admin
-            siswa::create([
+            Siswa::create([
                 'id' => $admin->id, // foreign key ke dataadmin
                 'nama' => $request->nama,
                 'tb' => $request->tb,
@@ -70,7 +70,7 @@ class siswaController extends Controller
 
     public function edit($id)
     {
-        $siswa = siswa::where('idsiswa', $id)->firstOrFail();
+        $siswa = Siswa::where('idsiswa', $id)->firstOrFail();
         return view('siswa.edit', compact('siswa'));
     }
 
@@ -82,7 +82,7 @@ class siswaController extends Controller
             'bb' => 'required|numeric',
         ]);
 
-        $siswa = siswa::where('idsiswa', $id)->firstOrFail();
+        $siswa = Siswa::where('idsiswa', $id)->firstOrFail();
         $siswa->update([
             'nama' => $request->nama,
             'tb' => $request->tb,
@@ -94,7 +94,7 @@ class siswaController extends Controller
 
     public function destroy($id)
     {
-        $siswa = siswa::where('idsiswa', $id)->firstOrFail();
+        $siswa = Siswa::where('idsiswa', $id)->firstOrFail();
         $siswa->delete();
         return redirect()->route('home')->with('success', 'Data siswa berhasil dihapus');
     }

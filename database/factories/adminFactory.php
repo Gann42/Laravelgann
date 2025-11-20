@@ -5,9 +5,9 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\admin>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Admin>
  */
-class adminFactory extends Factory
+class AdminFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -20,6 +20,7 @@ class adminFactory extends Factory
         return [
             'username' => $this->faker->unique()->userName,
             'password' => Hash::make('123'),
+            'plain_password' => '123',
             'role'     => 'siswa',
         ];
     }
@@ -28,6 +29,7 @@ class adminFactory extends Factory
         return $this->state([
             'username' => 'admin',
             'password' => Hash::make('admin'),
+            'plain_password' => 'admin',
             'role' => 'admin',
         ]);
     }
@@ -36,6 +38,7 @@ class adminFactory extends Factory
         return $this->state([
             'username' => 'guru',
             'password' => Hash::make('guru'),
+            'plain_password' => 'guru',
             'role' => 'guru',
         ]);
     }

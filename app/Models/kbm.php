@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class kbm extends Model
+class Kbm extends Model
 {
     use HasFactory;
 
@@ -22,7 +22,7 @@ class kbm extends Model
 
     public function guru()
     {
-        return $this->belongsTo(guru::class, 'idguru', 'idguru');
+        return $this->belongsTo(Guru::class, 'idguru', 'idguru');
     }
 
     public function walas()

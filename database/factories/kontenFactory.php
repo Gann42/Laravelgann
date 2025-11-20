@@ -4,7 +4,7 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class kontenFactory extends Factory
+class KontenFactory extends Factory
 {
     public function definition(): array
     {

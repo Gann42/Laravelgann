@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class guru extends Model
+class Guru extends Model
 {
         use HasFactory; 
     protected $table = 'dataguru'; 
@@ -21,7 +21,7 @@ class guru extends Model
 
     public function kbm()
     {
-        return $this->hasMany(kbm::class, 'idguru', 'idguru');
+        return $this->hasMany(Kbm::class, 'idguru', 'idguru');
     }
 
 }

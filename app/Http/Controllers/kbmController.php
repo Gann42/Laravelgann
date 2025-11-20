@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\kbm;
-use App\Models\guru;
+use App\Models\Kbm;
+use App\Models\Guru;
 use App\Models\Walas;
 
-class kbmController extends Controller
+class KbmController extends Controller
 {
     /**
      * Mengambil semua data jadwal KBM
@@ -25,7 +25,7 @@ class kbmController extends Controller
         $kelasData = null;
 
         if ($role === 'guru') {
-            $guru = guru::where('id', $adminId)->first();
+            $guru = Guru::where('id', $adminId)->first();
             
             if (!$guru) {
                 return redirect()->route('home')->with('error', 'Data guru tidak ditemukan.');
@@ -51,7 +51,7 @@ class kbmController extends Controller
         $adminId = session('admin_id');
         $hari = $request->input('hari');
 
-        $query = kbm::with(['guru', 'walas']);
+        $query = Kbm::with(['guru', 'walas']);
 
         if ($role === 'admin') {
             // Admin melihat semua jadwal
@@ -60,7 +60,7 @@ class kbmController extends Controller
             }
         } elseif ($role === 'guru') {
             // Guru hanya melihat jadwal mengajar sendiri
-            $guru = guru::where('id', $adminId)->first();
+            $guru = Guru::where('id', $adminId)->first();
             
             if (!$guru) {
                 return response()->json(['error' => 'Data guru tidak ditemukan'], 404);
@@ -106,7 +106,7 @@ class kbmController extends Controller
             return redirect()->route('kbm.index')->with('error', 'Akses ditolak. Hanya admin yang dapat melihat jadwal guru lain.');
         }
 
-        $guru = guru::with(['kbm.walas'])->findOrFail($idguru);
+        $guru = Guru::with(['kbm.walas'])->findOrFail($idguru);
         return view('kbm.by-guru', compact('guru'));
     }
 

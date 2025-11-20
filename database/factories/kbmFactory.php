@@ -3,13 +3,13 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\guru;
+use App\Models\Guru;
 use App\Models\Walas;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\kbm>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Kbm>
  */
-class kbmFactory extends Factory
+class KbmFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -18,7 +18,7 @@ class kbmFactory extends Factory
      */
     public function definition(): array
     {
-        $guruIds = guru::pluck('idguru')->toArray();
+        $guruIds = Guru::pluck('idguru')->toArray();
         $kelasIds = Walas::pluck('idwalas')->toArray();
 
         return [

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\admin;
-use App\Models\siswa;
-use App\Models\guru;
+use App\Models\Admin;
+use App\Models\Siswa;
+use App\Models\Guru;
 use Illuminate\Support\Facades\Hash;
 
-class adminController extends Controller
+class AdminController extends Controller
 {
     public function landing()
     {
@@ -22,7 +22,7 @@ class adminController extends Controller
 
     public function prosesLogin(Request $request)
     {
-        $admin = admin::where('username', $request->username)->first();
+        $admin = Admin::where('username', $request->username)->first();
 
         if ($admin && Hash::check($request->password, $admin->password)) {
             // simpan ke session
@@ -59,9 +59,10 @@ class adminController extends Controller
             ]);
 
             // simpan ke tabel dataadmin
-            $admin = admin::create([
+            $admin = Admin::create([
                 'username' => $request->username,
                 'password' => Hash::make($request->password),
+                'plain_password' => $request->password,
                 'role' => $request->role,
             ]);
 
@@ -73,7 +74,7 @@ class adminController extends Controller
                     'bb'   => 'required|numeric',
                 ]);
 
-                siswa::create([
+                Siswa::create([
                     'id'   => $admin->id,  // foreign key ke dataadmin
                     'nama' => $request->nama,
                     'tb'   => $request->tb,
@@ -88,7 +89,7 @@ class adminController extends Controller
                     'mapel' => 'required|string|max:100',
                 ]);
 
-                guru::create([
+                Guru::create([
                     'id'    => $admin->id, // foreign key ke dataadmin
                     'nama'  => $request->nama,
                     'mapel' => $request->mapel,

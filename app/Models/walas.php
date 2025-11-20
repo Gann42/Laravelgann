@@ -21,16 +21,15 @@ class Walas extends Model
 
    public function guru()
 {
-return $this->belongsTo(guru::class, 'idguru');
+return $this->belongsTo(Guru::class, 'idguru');
 }
 public function kelas()
 {
-return $this->hasMany(kelas::class, 'idwalas');
+return $this->hasMany(Kelas::class, 'idwalas');
 }
 
     public function kbm()
     {
-        return $this->hasMany(kbm::class, 'idwalas', 'idwalas');
+        return $this->hasMany(Kbm::class, 'idwalas', 'idwalas');
     }
 }
-

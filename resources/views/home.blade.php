@@ -10,6 +10,9 @@
     @if(session('admin_role') === 'admin' || session('admin_role') === 'guru' || session('admin_role') === 'siswa')
         | <a href="{{ route('kbm.index') }}">Lihat Jadwal KBM</a>
     @endif
+    @if(session('admin_role') === 'admin')
+        | <a href="{{ route('walas.index') }}">Kelola Wali Kelas</a>
+    @endif
     <br><br>
 
     {{-- ================= GURU ================= --}}
